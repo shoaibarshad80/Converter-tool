@@ -1,5 +1,7 @@
 # PrivyPDF - Privacy-First PDF Toolkit
 
+![Language](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![Platform](https://img.shields.io/badge/platform-Web-24292F?logo=project&logoColor=white) [![Live Demo](https://img.shields.io/badge/Live_Demo-visit-2EA44F?logo=vercel&logoColor=white)](https://converter-tool-blond.vercel.app) ![Stars](https://img.shields.io/github/stars/shoaibarshad80/Converter-tool?style=social) ![Last%20Commit](https://img.shields.io/github/last-commit/shoaibarshad80/Converter-tool/main?label=last%20commit)
+
 > 32 PDF tools that run 100% in your browser. No uploads, no accounts, no tracking - your files never leave your device.
 
 ## Overview
@@ -51,3 +53,9 @@ npm start
 ## Author
 
 **Shoaib Arshad** - [GitHub](https://github.com/shoaibarshad80) - [Portfolio](https://shoaibarshad-seven.vercel.app)
+
+---
+
+⭐ **Found this project useful? Give it a star — it really helps!**
+
+Connect: [GitHub](https://github.com/shoaibarshad80) · [Portfolio](https://shoaibarshad-seven.vercel.app) · [LinkedIn](https://linkedin.com/in/shoaib-arshad-24200339b)
