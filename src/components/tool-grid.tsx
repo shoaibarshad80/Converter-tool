@@ -135,9 +135,9 @@ export function ToolGrid() {
   });
 
   return (
-    <section id="tools" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+    <section id="tools" className="mx-auto max-w-[1120px] scroll-mt-20 px-4 pb-14 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
-        <h2 className="text-h2 font-bold tracking-heading">
+        <h2 className="text-xl font-bold tracking-heading sm:text-[22px]">
           {t.grid.title}
           <span className="ml-2 text-sm font-normal text-fg-faint">{t.grid.count}</span>
         </h2>

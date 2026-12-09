@@ -37,10 +37,6 @@ const pt: Copy = {
     chips: { private: "Privado", offline: "Funciona offline", nosignup: "Sem cadastro", free: "Grátis" },
     noLimit: "Sem limites de tamanho · processado no seu dispositivo",
   },
-  quick: {
-    convert: "Converter", compress: "Comprimir", merge: "Mesclar", split: "Dividir",
-    edit: "Editar", protect: "Proteger", unlock: "Desbloquear", more: "Mais",
-  },
   sug: {
     combine: "{n} PDFs prontos para combinar",
     convert: "{n} imagem(ns) pronta(s) para converter",
@@ -212,10 +208,6 @@ const hi: Copy = {
     dropHint: "फ़ाइलें इसी डिवाइस पर रहती हैं · खाता नहीं · ऑफ़लाइन चलता है",
     chips: { private: "निजी", offline: "ऑफ़लाइन चलता है", nosignup: "साइन-अप नहीं", free: "मुफ़्त" },
     noLimit: "कोई साइज़ सीमा नहीं · आपके डिवाइस पर प्रोसेस होता है",
-  },
-  quick: {
-    convert: "कन्वर्ट", compress: "कंप्रेस", merge: "मर्ज", split: "स्प्लिट",
-    edit: "एडिट", protect: "प्रोटेक्ट", unlock: "अनलॉक", more: "और",
   },
   sug: {
     combine: "{n} PDFs जोड़ने के लिए तैयार",
@@ -389,10 +381,6 @@ const ur: Copy = {
     chips: { private: "پرائیویٹ", offline: "آف لائن چلتا ہے", nosignup: "سائن اپ نہیں", free: "مفت" },
     noLimit: "کوئی سائز کی حد نہیں · آپ کے ڈیوائس پر پروسیس ہوتا ہے",
   },
-  quick: {
-    convert: "تبدیلی", compress: "کمپریس", merge: "ضم", split: "تقسیم",
-    edit: "ایڈٹ", protect: "محفوظ", unlock: "کھولیں", more: "مزید",
-  },
   sug: {
     combine: "{n} PDFs جوڑنے کے لیے تیار",
     convert: "{n} تصویریں تبدیل کرنے کے لیے تیار",
@@ -564,10 +552,6 @@ const ar: Copy = {
     dropHint: "الملفات تبقى على هذا الجهاز · بلا حساب · تعمل دون اتصال",
     chips: { private: "خاصة", offline: "تعمل دون اتصال", nosignup: "بلا تسجيل", free: "مجانية" },
     noLimit: "بلا حدود للحجم · يُعالج على جهازك",
-  },
-  quick: {
-    convert: "تحويل", compress: "ضغط", merge: "دمج", split: "تقسيم",
-    edit: "تحرير", protect: "حماية", unlock: "فتح", more: "المزيد",
   },
   sug: {
     combine: "{n} ملفات PDF جاهزة للدمج",

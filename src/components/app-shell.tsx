@@ -115,8 +115,11 @@ export function AppShell({
         >
             {view === "home" && (!deepLinkToolId || mounted) && (
               <>
-                <Hero />
+                {/* tools first: the grid sits right under the nav so the
+                    app's capabilities are visible without any scrolling;
+                    the brand hero (headline + dropzone) follows below */}
                 <ToolGrid />
+                <Hero />
                 <HomeSections />
               </>
             )}

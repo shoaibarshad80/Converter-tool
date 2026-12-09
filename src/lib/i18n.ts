@@ -70,10 +70,6 @@ const en = {
     chips: { private: "Private", offline: "Works offline", nosignup: "No sign-up", free: "Free" },
     noLimit: "No size limits · processed on your device",
   },
-  quick: {
-    convert: "Convert", compress: "Compress", merge: "Merge", split: "Split",
-    edit: "Edit", protect: "Protect", unlock: "Unlock", more: "More",
-  },
   sug: {
     combine: "{n} PDFs ready to combine",
     convert: "{n} image(s) ready to convert",
@@ -248,10 +244,6 @@ const es: Copy = {
     chips: { private: "Privado", offline: "Funciona sin conexión", nosignup: "Sin registro", free: "Gratis" },
     noLimit: "Sin límites de tamaño · procesado en tu dispositivo",
   },
-  quick: {
-    convert: "Convertir", compress: "Comprimir", merge: "Unir", split: "Dividir",
-    edit: "Editar", protect: "Proteger", unlock: "Desbloquear", more: "Más",
-  },
   sug: {
     combine: "{n} PDF listos para combinar",
     convert: "{n} imagen(es) listas para convertir",
@@ -423,10 +415,6 @@ const fr: Copy = {
     dropHint: "Les fichiers restent sur cet appareil · Sans compte · Fonctionne hors ligne",
     chips: { private: "Privé", offline: "Fonctionne hors ligne", nosignup: "Sans inscription", free: "Gratuit" },
     noLimit: "Aucune limite de taille · traité sur votre appareil",
-  },
-  quick: {
-    convert: "Convertir", compress: "Compresser", merge: "Fusionner", split: "Diviser",
-    edit: "Éditer", protect: "Protéger", unlock: "Déverrouiller", more: "Plus",
   },
   sug: {
     combine: "{n} PDF prêts à fusionner",

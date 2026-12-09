@@ -10,12 +10,10 @@ import { executeRun } from "@/lib/pipeline";
 import { useCopy } from "@/lib/i18n-hooks";
 import { Button } from "@/components/kit/button";
 import { Dropzone } from "@/components/kit/dropzone";
-import { IconTile } from "@/components/kit/icon-tile";
 import { MeshBackdrop } from "@/components/kit/mesh-backdrop";
 import {
   X,
   ArrowRight,
-  ArrowDown,
   Sparkles,
   ShieldCheck,
   WifiOff,
@@ -33,17 +31,6 @@ export function Hero() {
   const pushRecent = useStore((s) => s.pushRecent);
   const reduce = useReducedMotion();
   const t = useCopy();
-
-  /* quick-access toolbar under the hero — real tool launches, "More" scrolls to the grid */
-  const QUICK_TOOLS = [
-    { id: "pdf-to-word", label: t.quick.convert },
-    { id: "compress", label: t.quick.compress },
-    { id: "merge", label: t.quick.merge },
-    { id: "split", label: t.quick.split },
-    { id: "edit-pdf", label: t.quick.edit },
-    { id: "protect", label: t.quick.protect },
-    { id: "unlock", label: t.quick.unlock },
-  ] as const;
 
   const onFiles = useCallback(
     (list: File[]) => {
@@ -63,13 +50,10 @@ export function Hero() {
           ? t.sug.one
           : "";
 
-  const scrollToTools = () =>
-    document.getElementById("tools")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-
   return (
     <section className="relative overflow-hidden">
       <MeshBackdrop />
-      <div className="relative mx-auto max-w-7xl px-4 pb-2 pt-4 sm:px-6 sm:pt-8">
+      <div className="relative mx-auto max-w-[1120px] px-4 pb-2 pt-2 sm:px-6 sm:pt-4 lg:px-8">
         <div className="grid items-center gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           {/* left — heading, description, compact dropzone */}
           <div>
@@ -264,46 +248,6 @@ export function Hero() {
           </motion.div>
         )}
 
-        {/* quick tools — one horizontal toolbar; wraps on phones so every tile stays on screen */}
-        <div className="mt-6 sm:mt-8">
-          <p className="mb-2 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-fg-faint">
-            {t.hero.popularTools}
-          </p>
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
-            {QUICK_TOOLS.map((q) => {
-              const tool = toolById(q.id);
-              if (!tool) return null;
-              return (
-                <button
-                  key={q.id}
-                  onClick={() => nav(q.id)}
-                  className="group flex min-h-[64px] w-[72px] flex-col items-center justify-center gap-1 rounded-card border border-border bg-surface-2/80 p-2 text-center shadow-xs outline-none backdrop-blur transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring sm:w-[80px]"
-                >
-                  <IconTile
-                    icon={tool.icon}
-                    category={tool.category}
-                    size="sm"
-                    className="transition-transform duration-200 group-hover:scale-110"
-                  />
-                  <span className="text-xs font-semibold leading-tight text-fg-muted transition-colors group-hover:text-foreground">
-                    {q.label}
-                  </span>
-                </button>
-              );
-            })}
-            <button
-              onClick={scrollToTools}
-              className="group flex min-h-[64px] w-[72px] flex-col items-center justify-center gap-1 rounded-card border border-dashed border-border bg-surface-2/40 p-2 text-center outline-none transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring sm:w-[80px]"
-            >
-              <span className="flex size-7 items-center justify-center rounded-[10px] border border-border bg-surface-3 transition-transform duration-200 group-hover:scale-110">
-                <ArrowDown className="size-3.5 text-fg-muted" aria-hidden="true" />
-              </span>
-              <span className="text-xs font-semibold leading-tight text-fg-muted transition-colors group-hover:text-foreground">
-                {t.quick.more}
-              </span>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

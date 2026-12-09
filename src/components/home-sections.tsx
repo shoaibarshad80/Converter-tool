@@ -52,10 +52,10 @@ export function HomeSections() {
   return (
     <>
       {/* ---------- How it works ---------- */}
-      <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-6 pt-6 sm:px-6 sm:pt-10">
+      <section id="how" className="mx-auto max-w-[1120px] scroll-mt-20 px-4 pb-6 pt-6 sm:px-6 sm:pt-10 lg:px-8">
         <motion.div {...rise()}>
           <Eyebrow>{t.how.eyebrow}</Eyebrow>
-          <h2 className="mt-2 text-h2 font-bold tracking-heading">{t.how.title}</h2>
+          <h2 className="mt-2 text-xl font-bold tracking-heading sm:text-[22px]">{t.how.title}</h2>
         </motion.div>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
           {t.how.steps.map((s, i) => {
@@ -90,11 +90,11 @@ export function HomeSections() {
       </section>
 
       {/* ---------- Why on-device ---------- */}
-      <section id="why" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20">
+      <section id="why" className="mx-auto max-w-[1120px] scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
           <motion.div {...rise()}>
             <Eyebrow>{t.why.eyebrow}</Eyebrow>
-            <h2 className="mt-2 text-h2 font-bold tracking-heading">{t.why.title}</h2>
+            <h2 className="mt-2 text-xl font-bold tracking-heading sm:text-[22px]">{t.why.title}</h2>
             <p className="mt-3 max-w-xl text-body text-fg-muted">{t.why.sub}</p>
             <ul className="mt-7 space-y-5">
               {t.why.items.map((item, i) => {
@@ -135,10 +135,10 @@ export function HomeSections() {
       </section>
 
       {/* ---------- Honest comparison ---------- */}
-      <section id="compare" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-20">
+      <section id="compare" className="mx-auto max-w-[1120px] scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8">
         <motion.div {...rise()}>
           <Eyebrow>{t.cmp.eyebrow}</Eyebrow>
-          <h2 className="mt-2 text-h2 font-bold tracking-heading">{t.cmp.title}</h2>
+          <h2 className="mt-2 text-xl font-bold tracking-heading sm:text-[22px]">{t.cmp.title}</h2>
           <p className="mt-3 max-w-xl text-body text-fg-muted">{t.cmp.sub}</p>
         </motion.div>
         <motion.div {...rise(0.08)} className="mt-8">
@@ -186,7 +186,7 @@ export function HomeSections() {
       <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-20">
         <motion.div {...rise()}>
           <Eyebrow>{t.faq.eyebrow}</Eyebrow>
-          <h2 className="mt-2 text-h2 font-bold tracking-heading">{t.faq.title}</h2>
+          <h2 className="mt-2 text-xl font-bold tracking-heading sm:text-[22px]">{t.faq.title}</h2>
         </motion.div>
         <motion.div {...rise(0.06)} className="mt-6 rounded-card border border-border bg-surface-1/60 px-5 sm:px-7">
           <Accordion type="single" collapsible>
@@ -205,12 +205,12 @@ export function HomeSections() {
       </section>
 
       {/* ---------- Final CTA ---------- */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+      <section className="mx-auto max-w-[1120px] px-4 pb-20 sm:px-6 lg:px-8">
         <motion.div
           {...rise()}
           className="relative overflow-hidden rounded-card bg-gradient-brand px-6 py-12 text-center shadow-glow sm:px-12 sm:py-16"
         >
-          <h2 className="text-h2 font-bold tracking-heading text-white">{t.cta.title}</h2>
+          <h2 className="text-xl font-bold tracking-heading text-white sm:text-[22px]">{t.cta.title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-white/85">{t.cta.sub}</p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button
