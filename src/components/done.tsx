@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import JSZip from "jszip";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/kit/button";
@@ -12,12 +12,34 @@ import { formatBytes, formatDuration, downloadBlob } from "@/lib/format";
 import { notify } from "@/components/kit/toast";
 import { RotateCcw, Home, ShieldCheck, Package, Loader2 } from "lucide-react";
 
+const IMAGE_KINDS = new Set(["PNG", "JPG", "JPEG", "WEBP", "GIF"]);
+
 export function Done() {
   const results = useStore((s) => s.results);
   const stats = useStore((s) => s.stats);
   const nextRun = useStore((s) => s.nextRun);
   const goHome = useStore((s) => s.goHome);
   const [zipping, setZipping] = useState(false);
+
+  /* object URLs for image results (extract images / pdf to jpg) — revoked
+     when the list changes or the view unmounts */
+  const previews = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const r of results) {
+      if (IMAGE_KINDS.has(r.kind.toUpperCase()))
+        map.set(r.id, URL.createObjectURL(r.blob));
+    }
+    return map;
+  }, [results]);
+  useEffect(
+    () => () => {
+      for (const url of previews.values()) URL.revokeObjectURL(url);
+    },
+    [previews]
+  );
+
+  const imageResults = results.filter((r) => previews.has(r.id));
+  const otherResults = results.filter((r) => !previews.has(r.id));
 
   const single = results.length === 1;
   const saved = useMemo(() => {
@@ -37,7 +59,7 @@ export function Done() {
       const zip = new JSZip();
       for (const r of results) zip.file(r.name, r.blob);
       const blob = await zip.generateAsync({ type: "blob" });
-      downloadBlob(blob, "swiftpdf-results.zip");
+      downloadBlob(blob, "privypdf-results.zip");
     } catch {
       notify.error("Could not build the ZIP file");
     } finally {
@@ -49,7 +71,7 @@ export function Done() {
     <section className="mx-auto flex max-w-3xl flex-col items-center px-4 py-16 sm:px-6 sm:py-24">
       <SuccessCheck size={88} />
 
-      <h1 className="mt-6 text-h1 font-bold tracking-heading">
+      <h1 className="text-xl font-bold tracking-heading sm:text-[22px]">
         Done — processed on your device
       </h1>
       {stats && (
@@ -62,7 +84,7 @@ export function Done() {
       {/* download CTA */}
       <Button
         onClick={downloadAll}
-        size="xl"
+        size="lg"
         className="mt-8 w-full max-w-sm shadow-glow"
       >
         {single ? (
@@ -104,10 +126,26 @@ export function Done() {
         </Card>
       )}
 
-      {/* file list for multiple results */}
-      {results.length > 1 && (
+      {/* image results: visual preview grid (extract images, pdf to jpg) */}
+      {imageResults.length > 0 && (
+        <div className="mt-5 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+          {imageResults.map((r) => (
+            <ResultCard
+              key={r.id}
+              name={r.name}
+              size={r.size}
+              kind={r.kind}
+              previewUrl={previews.get(r.id)}
+              onDownload={() => downloadBlob(r.blob, r.name)}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* file list for the remaining (non-image) results */}
+      {otherResults.length > 1 && (
         <div className="mt-5 w-full space-y-2.5">
-          {results.map((r) => (
+          {otherResults.map((r) => (
             <ResultCard
               key={r.id}
               name={r.name}
