@@ -373,7 +373,7 @@ export function Workspace({
   const hasLargeFile = files.some((f) => f.size > LARGE_FILE_BYTES);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6">
+    <section className="mx-auto max-w-[1120px] px-4 pb-10 pt-8 sm:px-6 lg:px-8">
       {/* tool header */}
       {!hideHeader && (
       <div className="mb-8 flex items-center gap-3.5">
@@ -387,7 +387,7 @@ export function Workspace({
         </Button>
         <IconTile icon={tool.icon} category={tool.category} size="lg" />
         <div>
-          <h1 className="text-h2 font-bold tracking-heading">{tool.name}</h1>
+          <h1 className="text-xl font-bold tracking-heading sm:text-[22px]">{tool.name}</h1>
           <p className="text-caption text-fg-muted sm:text-sm">{tool.description}</p>
         </div>
         <div className="ml-auto hidden sm:block">
@@ -557,8 +557,8 @@ export function Workspace({
               onClick={onRun}
               disabled={!canRun || running}
               loading={running}
-              size="xl"
-              className="w-full text-base shadow-glow"
+              size="lg"
+              className="w-full shadow-glow"
             >
               {!running && <Play className="fill-current" />}
               {running ? "Working…" : `Run ${tool.name}`}
