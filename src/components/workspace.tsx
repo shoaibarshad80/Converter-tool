@@ -13,7 +13,6 @@ import { FileCard } from "@/components/kit/file-card";
 import { Dropzone } from "@/components/kit/dropzone";
 import { IconTile } from "@/components/kit/icon-tile";
 import { notify } from "@/components/kit/toast";
-import { EmptyPagesIllustration } from "@/components/illustrations";
 import { PageThumbs } from "./page-thumbs";
 import dynamic from "next/dynamic";
 import { RelatedTools } from "./related-tools";
@@ -34,7 +33,9 @@ import {
 import {
   ArrowLeft,
   Play,
-  Eye,
+  ShieldCheck,
+  Settings2,
+  Plus,
   TriangleAlert,
 } from "lucide-react";
 
@@ -422,7 +423,7 @@ export function Workspace({
                 )}
               </div>
               <div className="mt-2 flex items-center gap-2.5 rounded-control border border-success/25 bg-success/[0.07] px-3.5 py-3">
-                <Eye className="size-4 shrink-0 text-success" />
+                <ShieldCheck className="size-4 shrink-0 text-success" />
                 <p className="text-[13px] leading-snug text-fg-muted">
                   Processing happens <b className="text-foreground">on this device</b>.
                   Nothing is uploaded.
@@ -451,26 +452,38 @@ export function Workspace({
             </div>
 
             {files.length === 0 ? (
-              <div className="space-y-3">
-                <Dropzone
-                  compact
-                  accept={tool.accept}
-                  multiple={tool.maxFiles > 1}
-                  onFiles={(list) => {
-                    const { rejected } = addFiles(list);
-                    if (rejected > 0)
-                      notify.warning(
-                        `${rejected} file(s) skipped`,
-                        `Wrong type for ${tool.name}`
-                      );
-                  }}
-                  title={`Drop ${tool.id === "ocr" ? "PDF or image files" : tool.input === "image" ? "images" : tool.input === "docx" ? ".docx files" : "PDF files"} here`}
-                  subtitle="or click to browse"
-                />
-                <div className="flex justify-center">
-                  <EmptyPagesIllustration className="w-24 opacity-80" />
-                </div>
-              </div>
+              <Dropzone
+                accept={tool.accept}
+                multiple={tool.maxFiles > 1}
+                onFiles={(list) => {
+                  const { rejected } = addFiles(list);
+                  if (rejected > 0)
+                    notify.warning(
+                      `${rejected} file(s) skipped`,
+                      `Wrong type for ${tool.name}`
+                    );
+                }}
+                title={
+                  tool.id === "ocr"
+                    ? "Drop PDF or image files here"
+                    : tool.input === "image"
+                      ? "Drag & drop your images here"
+                      : tool.input === "docx"
+                        ? "Drag & drop your Word files here"
+                        : "Drag & drop your PDF files here"
+                }
+                subtitle="or browse files from your device"
+                formats={
+                  tool.input === "docx"
+                    ? ["DOCX"]
+                    : tool.input === "image"
+                      ? ["JPG", "PNG", "WEBP"]
+                      : tool.id === "ocr"
+                        ? ["PDF", "JPG", "PNG"]
+                        : ["PDF"]
+                }
+                maxFiles={tool.maxFiles}
+              />
             ) : (
               <div className="max-h-[360px] space-y-2.5 overflow-y-auto pr-1 [scrollbar-width:thin]">
                 {files.map((f) => (
@@ -478,14 +491,16 @@ export function Workspace({
                     key={f.id}
                     name={f.name}
                     size={f.size}
+                    kind={tool.input === "docx" ? "docx" : tool.input === "image" ? "image" : "pdf"}
                     onRemove={() => removeFile(f.id)}
                   />
                 ))}
                 {files.length < tool.maxFiles && (
                   <button
                     onClick={() => moreInputRef.current?.click()}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-control border border-dashed border-border-strong py-3 text-[13px] font-medium text-fg-muted transition-colors hover:border-ring hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-control border border-dashed border-primary/40 py-3 text-[13px] font-medium text-fg-muted transition-colors hover:border-primary hover:bg-primary/[0.04] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
                   >
+                    <Plus className="size-4" aria-hidden="true" />
                     Add more files
                   </button>
                 )}
@@ -528,7 +543,7 @@ export function Workspace({
 
             {/* privacy note */}
             <div className="mt-4 flex items-center gap-2.5 rounded-control border border-success/25 bg-success/[0.07] px-3.5 py-3">
-              <Eye className="size-4 shrink-0 text-success" />
+              <ShieldCheck className="size-4 shrink-0 text-success" />
               <p className="text-[13px] leading-snug text-fg-muted">
                 Processing happens <b className="text-foreground">on this device</b>.
                 Nothing is uploaded.
@@ -541,7 +556,10 @@ export function Workspace({
         {/* right: options */}
         <div className="min-w-0 flex-1">
           <Card className="p-6">
-            <p className="mb-5 text-sm font-bold">Options</p>
+            <p className="mb-5 flex items-center gap-2 text-sm font-bold">
+              <Settings2 className="size-4 text-primary" aria-hidden="true" />
+              Options
+            </p>
             <OptionsPanel
               toolId={tool.id}
               opts={opts}
@@ -561,7 +579,11 @@ export function Workspace({
               className="w-full shadow-glow"
             >
               {!running && <Play className="fill-current" />}
-              {running ? "Working…" : `Run ${tool.name}`}
+              {running
+                ? "Working…"
+                : tool.id.includes("-to-")
+                  ? `Convert ${tool.name}`
+                  : `Run ${tool.name}`}
             </Button>
             {!canRun && files.length > 0 && (
               <p className="mt-2 text-center text-[13px] text-fg-muted">

@@ -1,21 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { UploadCloud } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { FolderOpen, Files, UploadCloud } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
  * Dropzone — shared drop/paste/click intake used by the hero and workspace.
- * Active state: border + tint + gentle icon float (reduced-motion aware).
+ * The whole area is one real <button> (keyboard + paste + drag aware); the
+ * "Choose files" pill inside is a styled span, so no nested-button markup.
+ * Active state: brighter purple border + light purple tint + gentle icon
+ * float (reduced-motion aware).
  */
 export function Dropzone({
   accept,
   multiple = true,
   onFiles,
   title = "Drop files here",
-  subtitle = "or click to browse",
+  subtitle = "or browse files from your device",
   hint,
+  formats,
+  maxFiles,
   compact = false,
   className,
 }: {
@@ -25,6 +30,10 @@ export function Dropzone({
   title?: string;
   subtitle?: React.ReactNode;
   hint?: React.ReactNode;
+  /** honest format badges, e.g. ["DOCX"] — shown under the subtitle */
+  formats?: string[];
+  /** honest per-tool file limit, e.g. 10 — renders "Up to 10 files" */
+  maxFiles?: number;
   compact?: boolean;
   className?: string;
 }) {
@@ -74,13 +83,14 @@ export function Dropzone({
         onClick={() => inputRef.current?.click()}
         aria-label={`${title} — ${subtitle}`}
         className={cn(
-          "block w-full cursor-pointer rounded-card border-2 border-dashed bg-surface-2/60 text-center outline-none transition-all duration-200",
-          "hover:border-border-strong hover:bg-surface-1/70 hover:shadow-sm",
+          "group block w-full cursor-pointer rounded-card border-2 border-dashed text-center outline-none transition-all duration-200",
+          "border-primary/35 bg-surface-1/50",
+          "hover:border-primary/60 hover:bg-primary/[0.03] hover:shadow-md",
           "focus-visible:ring-2 focus-visible:ring-ring",
-          compact ? "p-2.5 sm:p-5" : "p-7 sm:p-10",
-          dragging && "border-ring bg-primary/[0.05] shadow-md"
+          compact ? "p-2.5 sm:p-5" : "px-6 py-10 sm:px-10 sm:py-12",
+          dragging &&
+            "border-primary bg-primary/[0.06] shadow-glow hover:border-primary hover:bg-primary/[0.06]"
         )}
-        style={!dragging ? { borderColor: "var(--border-strong)" } : undefined}
       >
         {compact ? (
           /* compact: horizontal row on ≥sm — icon | text | hint */
@@ -97,7 +107,7 @@ export function Dropzone({
             }
             className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-4"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-card bg-gradient-brand shadow-glow sm:h-11 sm:w-11">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-card bg-gradient-brand shadow-glow transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11">
               <UploadCloud className="size-5 text-white" />
             </span>
             <span className="text-center sm:min-w-0 sm:text-left">
@@ -121,14 +131,39 @@ export function Dropzone({
                   ? { repeat: Infinity, duration: 1.2, ease: "easeInOut" }
                   : { duration: 0.2 }
               }
-              className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-card bg-gradient-brand shadow-glow"
+              className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-card bg-gradient-brand shadow-glow transition-transform duration-200 group-hover:scale-105"
             >
-              <UploadCloud className="size-6 text-white" />
+              <UploadCloud className="size-7 text-white" />
             </motion.div>
-            <p className="text-[15px] font-semibold">
+            <p className="text-base font-bold tracking-heading sm:text-[17px]">
               {dragging ? "Drop them right here" : title}
             </p>
-            <p className="mt-1 text-caption text-fg-muted">{subtitle}</p>
+            <p className="mt-1.5 text-sm text-fg-muted">{subtitle}</p>
+            <span
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-control bg-gradient-brand px-5 text-sm font-semibold text-white shadow-glow transition-all duration-200 group-hover:brightness-[1.06] group-active:scale-[0.98] sm:h-11"
+              aria-hidden="true"
+            >
+              <FolderOpen className="size-4" />
+              Choose files
+            </span>
+            {(formats || (maxFiles && maxFiles > 1)) && (
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5">
+                {formats?.map((f) => (
+                  <span
+                    key={f}
+                    className="rounded-chip border border-primary/25 bg-primary/[0.06] px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-primary"
+                  >
+                    {f}
+                  </span>
+                ))}
+                {maxFiles && maxFiles > 1 && (
+                  <span className="inline-flex items-center gap-1 rounded-chip border border-border bg-surface-2 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-fg-muted">
+                    <Files className="size-3" aria-hidden="true" />
+                    up to {maxFiles} files
+                  </span>
+                )}
+              </div>
+            )}
             {hint && <div className="mt-3 text-micro text-fg-faint">{hint}</div>}
           </>
         )}
